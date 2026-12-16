@@ -295,8 +295,8 @@ export default function Contact() {
                           {FAILURE_MESSAGE[failure]}
                         </p>
 
-                        {/* Without this, a broken mail path leaves someone with
-                            no way to reach Agraw at all. */}
+                        {/* Fallback so a broken mail path still leaves a way
+                            to get in touch. */}
                         {!RETRYABLE.includes(failure) && (
                           <a
                             href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(

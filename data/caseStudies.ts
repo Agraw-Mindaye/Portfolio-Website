@@ -257,26 +257,17 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         'Layered architecture separating drivers, sensor abstraction, encoding, and application flow',
       ],
       challenges: [
-        // TODO — Agraw fills these in. Pick the two or three that actually cost
-        // the most days. This section is where the case study earns the featured
-        // slot, and it's fully publishable: how you found a bug reveals your
-        // process, not the product's design.
-        //
-        // Format for each: what broke, what the symptom looked like, how you
-        // instrumented it, what the fix turned out to be. Describe the problem
-        // class generically ("writes were stalling the sample loop") rather than
-        // the system's internals.
+        // TODO: add the two or three bugs that took longest to fix. Format: what
+        // broke, the symptom, how it was instrumented, and the fix. Describe the
+        // problem class generically rather than the system's internals.
       ],
     },
     outcomes: {
       results: [
         'Verified end-to-end: real session data decrypts and parses correctly, and deliberately tampered records are rejected rather than silently accepted',
         'Sustained continuous logging across multi-hour endurance runs with storage integrity and encryption reliability intact',
-        // TODO — add relative figures if you have them. Ratios and bounds rather
-        // than absolutes: "logged at Nx the required sample rate", "N hours
-        // continuous with zero corrupted records", "worst-case loop time stayed
-        // under budget across the full run". Avoid figures precise enough to
-        // characterize the system.
+        // TODO: add relative figures (ratios and bounds, not absolutes) that
+        // don't characterize the system.
       ],
       techStack: [
         'Embedded C',
