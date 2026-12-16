@@ -113,13 +113,6 @@ export default function Contact() {
           <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
             Get in Touch
           </h2>
-          <div className="mt-6 border-l border-white/15 pl-5">
-            {/* The site's single availability statement. About and the panel
-                below deliberately don't repeat it. */}
-            <p className="max-w-2xl text-sm leading-7 text-white/55 md:text-base">
-              Currently seeking data center technician roles.
-            </p>
-          </div>
         </div>
 
         {/* Two-column container */}
