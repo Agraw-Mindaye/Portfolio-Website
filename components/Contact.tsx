@@ -117,7 +117,7 @@ export default function Contact() {
             {/* The site's single availability statement. About and the panel
                 below deliberately don't repeat it. */}
             <p className="max-w-2xl text-sm leading-7 text-white/55 md:text-base">
-              Open to firmware and controls engineering roles.
+              Open to data center technician roles.
             </p>
           </div>
         </div>

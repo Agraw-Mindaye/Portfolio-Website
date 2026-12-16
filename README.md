@@ -1,6 +1,6 @@
 # Portfolio Website
 
-This is my personal portfolio site, built to showcase my full-stack development work, skills, and background.
+My personal portfolio site: firmware engineering case studies, a hardware and Linux home lab, and my move into data center technician work.
 
 ## Live Site:
 

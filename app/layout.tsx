@@ -14,7 +14,7 @@ import {
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 
 const DESCRIPTION =
-  'Firmware engineer at Stukes Defense working on bare-metal ARM Cortex-M development, sensor driver bring-up, and secure onboard data logging — building toward controls and automation.'
+  'Firmware engineer at Stukes Defense working on bare-metal ARM Cortex-M development, sensor driver bring-up, and hardware fault isolation — moving into data center technician work through Linux and hands-on hardware lab projects.'
 
 export const metadata: Metadata = {
   // Must match the host Vercel canonicalizes to, or canonical tags and OG URLs

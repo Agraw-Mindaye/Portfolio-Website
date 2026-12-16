@@ -18,8 +18,8 @@ export type Measurement = {
 }
 
 /**
- * A text excerpt. Graphical PLC languages (ladder, FBD) are not text — those
- * belong in `figures`.
+ * A text excerpt. Graphical languages (ladder, FBD) are not text — those belong
+ * in `figures`.
  *
  * `language` accepts any Shiki language id plus the aliases in CodeBlock;
  * Structured Text ('st' / 'structured-text') maps to Pascal. An unrecognized
@@ -72,8 +72,7 @@ export type Table = {
  * numbers are worse than no numbers.
  *
  * Convention (not enforced by the type): a study without measurements doesn't
- * go in the featured slot. Thermal is a standing exception while its content is
- * being written; the rule applies from the next featured project onward.
+ * go in the featured slot.
  */
 export type CaseStudy = {
   descriptor: string
@@ -162,138 +161,139 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     },
   },
 
-  'led-control-panel': {
+  'hardware-linux-home-lab': {
     descriptor:
-      'Arduino Mega 2560 firmware demonstrating interrupt-driven input handling, mode-based state machine, and real-time PWM control from analog input.',
+      'AM5 desktop torn down, re-baselined, and rebuilt as a bare-metal Proxmox VE host for Linux and networking labs.',
     summary:
-      'Implemented an interactive LED control system on an Arduino Mega 2560 using a push button, potentiometer, and RGB LED to demonstrate foundational embedded firmware concepts. The firmware uses hardware interrupts for deterministic mode switching, a three-mode state machine to define LED behavior, and non-blocking millis()-based timing throughout. Each mode maps potentiometer input to a different output behavior: blink interval control, PWM brightness control, and direct RGB channel intensity mapping.',
+      'Repurposing an AM5 desktop (Ryzen 9 7900X, 64 GB DDR5) into a bare-metal Proxmox VE host for Linux and networking labs, run the way a technician would handle a production box: back up and verify the data first, capture the BIOS state before touching anything, record a thermal baseline under load, then tear down, clean, rebuild, and re-test against that baseline. Every phase is documented in the repo.',
     metadata: [
-      {
-        label: 'Role',
-        value: 'Embedded Systems Engineer',
-      },
-      { label: 'Timeline', value: 'Jan 2025 – Feb 2025' },
-      {
-        label: 'Status',
-        value: 'Complete',
-      },
-      { label: 'Platform', value: 'Arduino Mega 2560' },
+      { label: 'Role', value: 'Builder: teardown, rebuild, BIOS, OS install, testing' },
+      { label: 'Timeline', value: 'Started Nov 2026' },
+      { label: 'Status', value: 'In progress: Phase 0 of 6 complete' },
+      { label: 'Platform', value: 'AMD Ryzen 9 7900X · ASUS B650E-F · Proxmox VE' },
+      { label: 'Context', value: 'Home lab, not production' },
     ],
-    heroImageSrc: '/projects/led_control_panel.png',
-    codeUrl: 'https://github.com/Agraw-Mindaye/LED-Control-Panel',
-    demoUrl: 'https://www.youtube.com/watch?v=vhHJIunVW4I&ab_channel=Agraw',
-    overview:
-      'An Arduino Mega 2560 firmware project demonstrating interrupt-driven input handling, state machine design, and non-blocking execution on a bare-metal MCU. A push button cycles between three operating modes while a potentiometer provides continuous analog input that drives a different LED output behavior in each mode.',
+    codeUrl: 'https://github.com/Agraw-Mindaye/bare-metal-proxmox',
+    overview: [
+      'A desktop that used to run Windows is being turned into a lab host: a bare-metal Proxmox VE install that will carry Linux VMs and networking practice. The point is less the end state than the process: treating a single machine the way a data center technician treats a server, with the data protected before work starts, the starting configuration recorded, and every change measured against a baseline.',
+      'Phase 0 is complete. Two user profiles were copied off with robocopy and the results checked, 15 BIOS screens were captured before any change, and a 10-minute thermal baseline was recorded at idle and under load for both the CPU and the GPU. Teardown, cleaning, rebuild, the Proxmox install, and the post-rebuild thermal comparison are the remaining phases.',
+    ],
     technicalDesign: {
       description:
-        'The main loop reads the flag, applies millis()-based debounce, samples the potentiometer, and dispatches to the active mode handler. Each mode is a standalone function — Mode 0 maps potentiometer value to blink interval, Mode 1 maps it to PWM duty cycle, Mode 2 maps it to the RGB red channel. ADC values are mapped to PWM output using the Arduino map() function.',
+        'The rebuild follows a strict order so nothing irreversible happens before it is safe. Data comes off first, and the backup drive is physically disconnected before the OS install so it can never be chosen as the install target. BIOS settings are captured as found, so any change made for virtualization is a deliberate, recorded step rather than a guess. The thermal baseline is taken before teardown so the rebuild can be judged against numbers instead of impressions.',
       coreFeatures: [
-        'Hardware interrupt for immediate, asynchronous mode switching independent of main loop state.',
-        'Three-mode state machine: blink interval control, PWM brightness control, and RGB red channel intensity mapping.',
-        'Non-blocking timing throughout using millis() — no delay() calls in any execution path.',
+        'Pre-work guardrails: confirmed BitLocker was off before any BIOS or hardware change.',
+        'Profile backup with robocopy, results verified: 672 of 672 files on one profile, 57,787 files on the other with 9 locked-file failures (NTUSER.DAT) identified and accounted for.',
+        'BIOS baseline: SVM virtualization enabled, a manual PBO power cap recorded, boot and Secure Boot settings noted, and the shared M.2/PCIe lane setting flagged for future drive additions.',
+        'Storage cutover rule: the backup drive stays untouched and disconnected during install; only the NVMe target is wiped.',
+        'Thermal baseline at about 22 °C ambient: 10-minute idle and OCCT load runs for the CPU and GPU, to be repeated after the rebuild.',
       ],
       challenges: [
         {
-          title: 'Debounce Without Blocking',
+          title: 'Backing Up Without a Clean Copy',
           description:
-            'Mechanical button bounce caused multiple ISR triggers per physical press, resulting in mode skips. Implementing a millis()-based debounce check in the main loop resolved this while keeping the ISR minimal and fast.',
+            'The second profile copy finished with 9 failed files. Rather than treating the backup as complete, the failures were traced to locked files (NTUSER.DAT) that Windows holds open while a user is signed in, confirmed as expected, and logged. A backup is only trusted once every failure in it has an explanation.',
         },
       ],
     },
+    tables: [
+      {
+        title: 'Thermal baseline (Windows, ~22 °C ambient, 10-minute runs)',
+        caption: 'After-rebuild column fills in at Phase 5.',
+        columns: ['Test', 'Before', 'After rebuild'],
+        rows: [
+          ['CPU idle (Tctl/Tdie)', '53.2 °C peak, 47.5 °C avg, 40 W', 'Pending'],
+          ['CPU load (OCCT CPU)', '61.9 °C, 89 W', 'Pending'],
+          ['GPU idle', '35.4 °C (46.2 °C hotspot), 8 W, fans off', 'Pending'],
+          ['GPU load (OCCT 3D Adaptive)', '73.4 °C (87.8 °C hotspot), 199 W, 2,190 rpm', 'Pending'],
+        ],
+      },
+    ],
     outcomes: {
       results: [
-        'Mode switching responds immediately to button input at any point in program execution with no missed transitions observed.',
-        'All three modes produce correct output behavior across the full potentiometer range.',
-        'Firmware operates entirely non-blocking — no delay() calls in any code path.',
-        'ISR-to-main communication is reliable across all tested interaction sequences with no observed race conditions.',
+        'Phase 0 complete: data backed up and verified, BIOS state captured, thermal baseline recorded.',
+        'Documented where this lab differs from a production rack: a single non-redundant PSU, non-ECC memory, and no out-of-band management controller (IPMI/Redfish).',
       ],
-      techStack: [
-        'C++',
-        'PlatformIO',
-        'Arduino Mega 2560',
-        'GPIO',
-        'PWM',
-        'Interrupts',
-        'Analog Input',
-        'millis()',
-      ],
+      techStack: ['Proxmox VE', 'Linux', 'AMD AM5', 'BIOS / UEFI', 'robocopy', 'OCCT', 'NVMe'],
       nextSteps: [
-        'Expand to full RGB channel control with independent potentiometer mapping per channel.',
-        'Add configurable software debouncing with adjustable threshold.',
-        'Extend mode logic into a more formal FSM with defined transition conditions and entry/exit actions.',
+        'Teardown, cleaning, and rebuild of CPU, memory, storage, and PSU.',
+        'Proxmox VE install on the NVMe target with the backup drive disconnected.',
+        'Health-check script reporting SMART status, NIC link state, and kernel errors (smartctl, ethtool, dmesg).',
+        'Staged hardware faults (unseated memory, disconnected drive, boot failure), each written up as a ticket: symptom, isolation steps, root cause, fix.',
+        'Re-run the thermal baseline and compare against the numbers above.',
       ],
     },
   },
 
   'data-acquisition-platform': {
-  descriptor:
-    'Bare-metal Cortex-M33 sensor platform with SD storage and authenticated encryption',
-  summary:
-    'Sole firmware developer on an embedded sensor-logging platform for a defense application. Brought the board up from first power-on (clock tree, peripheral init, runtime baseline) then built the full acquisition and storage path: register-level I2C drivers for inertial and thermal sensing, an SPI microSD driver written from scratch against a FAT filesystem, a self-describing wire format for the logged records, and authenticated encryption protecting data at rest. Validated through multi-hour continuous endurance runs.',
-  metadata: [
-    {
-      label: 'Role',
-      value: 'Sole firmware engineer –– bring-up, drivers, storage, encryption, validation',
+    descriptor:
+      'Bare-metal Cortex-M33 sensor platform with SD storage and authenticated encryption',
+    summary:
+      'Sole firmware developer on an embedded sensor-logging platform for a defense application. Brought the board up from first power-on (clock tree, peripheral init, runtime baseline) then built the full acquisition and storage path: register-level I2C drivers for inertial and thermal sensing, an SPI microSD driver written from scratch against a FAT filesystem, a self-describing wire format for the logged records, and authenticated encryption protecting data at rest. Validated through multi-hour continuous endurance runs.',
+    metadata: [
+      {
+        label: 'Role',
+        value: 'Sole firmware engineer –– bring-up, drivers, storage, encryption, validation',
+      },
+      { label: 'Timeline', value: 'In development — 2026' },
+      { label: 'Status', value: 'Active development' },
+      { label: 'Platform', value: 'ARM Cortex-M33, bare-metal C' },
+      { label: 'Context', value: 'Stukes Defense' },
+    ],
+    heroImageSrc: '/projects/data_acquisition_platform.jpeg',
+    overview: [
+      'A bare-metal firmware platform that acquires inertial and thermal sensor data, encodes it into a self-describing record format, and writes it to removable storage under authenticated encryption. The system is built to log continuously for hours without intervention, survive interruption without corrupting the record, and make tampering with stored data detectable rather than silent.',
+      'I joined at first power-on and built the stack as the sole firmware developer: clock and peripheral configuration, sensor drivers written directly against register maps with explicit device validation and error handling, a block-level SPI storage driver implemented from scratch rather than pulled from a vendor example, the encoding and block-assembly pipeline, and the cryptographic layer. The architecture separates drivers, sensor abstraction, encoding, and application flow so the same firmware carries forward across hardware revisions.',
+    ],
+    technicalDesign: {
+      description:
+        'Three design constraints shaped the system. Acquisition had to stay deterministic while storage writes contended for time on the same core, so the sampling path is decoupled from the write path rather than sharing a call stack. The record format had to be self-describing, so a reader can parse a session without out-of-band knowledge of what was logged or in what order. And storage had to be resilient to interruption, since a session that ends unexpectedly still has to leave a readable record behind rather than a truncated one.',
+      coreFeatures: [
+        'Board bring-up from first power-on: clock configuration, peripheral initialization, validated runtime baseline',
+        'Register-level I2C drivers for inertial and thermal sensing with device identity checks and structured error handling',
+        'SPI block storage driver written from scratch against a FAT filesystem — initialization sequence, block read/write, session-based file management',
+        'Self-describing record encoding and block assembly against a formal wire-format specification',
+        'Authenticated encryption for data at rest, including nonce construction and key handling',
+        'Layered architecture separating drivers, sensor abstraction, encoding, and application flow',
+      ],
+      challenges: [
+        // TODO — Agraw fills these in. Pick the two or three that actually cost
+        // the most days. This section is where the case study earns the featured
+        // slot, and it's fully publishable: how you found a bug reveals your
+        // process, not the product's design.
+        //
+        // Format for each: what broke, what the symptom looked like, how you
+        // instrumented it, what the fix turned out to be. Describe the problem
+        // class generically ("writes were stalling the sample loop") rather than
+        // the system's internals.
+      ],
     },
-    { label: 'Timeline', value: 'In development — 2026' },
-    { label: 'Status', value: 'Active development' },
-    { label: 'Platform', value: 'ARM Cortex-M33, bare-metal C' },
-    { label: 'Context', value: 'Stukes Defense' },
-  ],
-  heroImageSrc: '/projects/data_acquisition_platform.jpeg',
-  overview: [
-    'A bare-metal firmware platform that acquires inertial and thermal sensor data, encodes it into a self-describing record format, and writes it to removable storage under authenticated encryption. The system is built to log continuously for hours without intervention, survive interruption without corrupting the record, and make tampering with stored data detectable rather than silent.',
-    'I joined at first power-on and built the stack as the sole firmware developer: clock and peripheral configuration, sensor drivers written directly against register maps with explicit device validation and error handling, a block-level SPI storage driver implemented from scratch rather than pulled from a vendor example, the encoding and block-assembly pipeline, and the cryptographic layer. The architecture separates drivers, sensor abstraction, encoding, and application flow so the same firmware carries forward across hardware revisions.',
-  ],
-  technicalDesign: {
-    description:
-      'Three design constraints shaped the system. Acquisition had to stay deterministic while storage writes contended for time on the same core, so the sampling path is decoupled from the write path rather than sharing a call stack. The record format had to be self-describing, so a reader can parse a session without out-of-band knowledge of what was logged or in what order. And storage had to be resilient to interruption, since a session that ends unexpectedly still has to leave a readable record behind rather than a truncated one.',
-    coreFeatures: [
-      'Board bring-up from first power-on: clock configuration, peripheral initialization, validated runtime baseline',
-      'Register-level I2C drivers for inertial and thermal sensing with device identity checks and structured error handling',
-      'SPI block storage driver written from scratch against a FAT filesystem — initialization sequence, block read/write, session-based file management',
-      'Self-describing record encoding and block assembly against a formal wire-format specification',
-      'Authenticated encryption for data at rest, including nonce construction and key handling',
-      'Layered architecture separating drivers, sensor abstraction, encoding, and application flow',
-    ],
-    challenges: [
-      // TODO — Agraw fills these in. Pick the two or three that actually cost
-      // the most days. This section is where the case study earns the featured
-      // slot, and it's fully publishable: how you found a bug reveals your
-      // process, not the product's design.
-      //
-      // Format for each: what broke, what the symptom looked like, how you
-      // instrumented it, what the fix turned out to be. Describe the problem
-      // class generically ("writes were stalling the sample loop") rather than
-      // the system's internals.
-    ],
+    outcomes: {
+      results: [
+        'Verified end-to-end: real session data decrypts and parses correctly, and deliberately tampered records are rejected rather than silently accepted',
+        'Sustained continuous logging across multi-hour endurance runs with storage integrity and encryption reliability intact',
+        // TODO — add relative figures if you have them. Ratios and bounds rather
+        // than absolutes: "logged at Nx the required sample rate", "N hours
+        // continuous with zero corrupted records", "worst-case loop time stayed
+        // under budget across the full run". Avoid figures precise enough to
+        // characterize the system.
+      ],
+      techStack: [
+        'Embedded C',
+        'ARM Cortex-M33',
+        'Bare-metal firmware',
+        'I2C',
+        'SPI',
+        'FatFs / FAT32',
+        'Authenticated encryption',
+        'Endurance & stress testing',
+      ],
+    },
+    // Deliberately absent, not missing: figures, excerpts, measurements, codeUrl,
+    // demoUrl, heroImageSrc. This case study ships without diagrams, code, or
+    // hardware photos because the work is under a confidentiality constraint.
+    // Do not populate these — their absence is the point.
   },
-  outcomes: {
-    results: [
-      'Verified end-to-end: real session data decrypts and parses correctly, and deliberately tampered records are rejected rather than silently accepted',
-      'Sustained continuous logging across multi-hour endurance runs with storage integrity and encryption reliability intact',
-      // TODO — add relative figures if you have them. Ratios and bounds rather
-      // than absolutes: "logged at Nx the required sample rate", "N hours
-      // continuous with zero corrupted records", "worst-case loop time stayed
-      // under budget across the full run". Avoid figures precise enough to
-      // characterize the system.
-    ],
-    techStack: [
-      'Embedded C',
-      'ARM Cortex-M33',
-      'Bare-metal firmware',
-      'I2C',
-      'SPI',
-      'FatFs / FAT32',
-      'Authenticated encryption',
-      'Endurance & stress testing',
-    ],
-  },
-  // Deliberately absent, not missing: figures, excerpts, measurements, codeUrl,
-  // demoUrl, heroImageSrc. This case study ships without diagrams, code, or
-  // hardware photos because the work is under a confidentiality constraint.
-  // Do not populate these — their absence is the point.
-}
 }
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {

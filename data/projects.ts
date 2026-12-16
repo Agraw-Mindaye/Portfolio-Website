@@ -11,7 +11,8 @@ export type Project = {
   summary?: string
   year?: string
   tags: string[]
-  imageSrc: string
+  /** Optional: cards fall back to a neutral panel when a project has no photo yet. */
+  imageSrc?: string
   featured: boolean
 }
 
@@ -25,15 +26,7 @@ export const PROJECTS: Project[] = [
     summary:
       'Sole firmware developer on an embedded sensor-logging platform for a defense application. Brought the board up from first power-on — clock tree, peripheral init, runtime baseline — then built the full acquisition and storage path: register-level I2C drivers for inertial and thermal sensing, an SPI microSD driver written from scratch against a FAT filesystem, a self-describing wire format for the logged records, and authenticated encryption protecting data at rest. Validated through multi-hour continuous endurance runs.',
     year: '2026',
-    tags: [
-      'Embedded C',
-      'ARM Cortex-M33',
-      'Bare-metal',
-      'I2C',
-      'SPI',
-      'FatFs',
-      'Encryption',
-    ],
+    tags: ['Embedded C', 'ARM Cortex-M33', 'Bare-metal', 'I2C', 'SPI', 'FatFs', 'Encryption'],
     imageSrc: '/projects/data_acquisition_platform.jpeg',
     featured: true,
   },
@@ -51,16 +44,22 @@ export const PROJECTS: Project[] = [
     featured: false,
   },
   {
-    slug: 'led-control-panel',
-    title: 'LED Control Panel',
-    type: 'Firmware Engineering',
+    slug: 'hardware-linux-home-lab',
+    title: 'Hardware & Linux Home Lab',
+    type: 'Home Lab / Infrastructure',
     description:
-      'Arduino Mega 2560 firmware demonstrating interrupt-driven mode switching, a three-mode state machine, and non-blocking PWM control from analog input.',
-    summary:
-      'An interactive LED control system on the Arduino Mega 2560 built around hardware interrupts for deterministic mode switching, a three-mode state machine defining LED behavior, and non-blocking millis()-based timing throughout. Each mode maps potentiometer input to a different output: blink interval, PWM brightness, and direct RGB channel intensity.',
-    year: '2025',
-    tags: ['C++', 'PlatformIO', 'Arduino', 'GPIO', 'PWM', 'Interrupts'],
-    imageSrc: '/projects/led_control_panel.png',
+      'An AM5 desktop being torn down, cleaned, re-baselined, and rebuilt as a bare-metal Proxmox VE host for Linux and networking labs. Phase 0 complete: data backed up, BIOS captured, thermal baseline recorded.',
+    year: '2026',
+    tags: ['Linux', 'Proxmox VE', 'x86 / AM5', 'BIOS / UEFI', 'Thermal Testing', 'Data Migration'],
+    // No photo yet. Cards render a neutral panel until one is added at
+    // /projects/hardware_linux_home_lab.jpg.
     featured: false,
   },
 ]
+
+/**
+ * Holds the third card slot open while the next project is chosen. Renders as a
+ * non-clickable "in progress" card with no case study page. Set to false (or
+ * replace with a real PROJECTS entry) once the project is decided.
+ */
+export const SHOW_PROJECT_PLACEHOLDER = true

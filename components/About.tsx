@@ -9,6 +9,7 @@ import { RESUME_URL } from '@/lib/site'
 const FACTS = [
   { label: 'Based in', value: 'New Jersey / New York' },
   { label: 'Firmware Engineer', value: 'Stukes Defense' },
+  { label: 'Security Access Specialist', value: 'UN Headquarters' },
   { label: 'B.S. Computer Science', value: 'NJIT' },
 ]
 
@@ -28,13 +29,19 @@ export default function About() {
       ],
     },
     {
-      title: 'Controls & Automation',
+      title: 'Data Center Infrastructure',
       description:
-        'Industrial control systems, PLC logic design, and sensor integration. Bridging firmware behavior with physical process control.',
-      // Trimmed to what current shipped work backs up. "System Sequencing",
-      // "Diagnostics", and "Hardware / Software Integration" stay out until the
-      // CCW/Micro800 project ships and gives them evidence to point at.
-      skills: ['PLC Systems', 'Control Logic', 'Sensor Integration',],
+        'Hardware troubleshooting, Linux, and the systems behind the rack. Built on firmware fault-finding and a hands-on home lab.',
+      // Only skills the résumé and shipped work back up. Add more (Proxmox,
+      // VLANs, power and cooling) as the home lab phases land.
+      skills: [
+        'Fault Isolation',
+        'Root-Cause Analysis',
+        'Stress Testing',
+        'Linux',
+        'TCP/IP & Subnetting',
+        'Hardware Bring-Up',
+      ],
     },
   ]
 
@@ -79,17 +86,18 @@ export default function About() {
             <p>
               I&apos;m a firmware engineer at Stukes Defense, working on embedded systems for
               defense applications: bare-metal ARM Cortex-M development, sensor driver bring-up, and
-              secure onboard data logging.
+              secure onboard data logging. I also work as a security access specialist at UN
+              Headquarters, running ID and access-control badging in a high-security facility.
             </p>
 
             <p>
-            I studied Computer Science during undergrad and spent most of it well above the hardware. 
-            Embedded pulled me down the stack because the problems there settle: either the pin 
-            goes high or it doesn't, and a scope will tell you which. 
-            Most of my work now is drivers written against reference manuals, protocol traffic 
-            traced on a logic analyzer, and state machines that have to hold up unattended. 
-            Controls is where I'm headed next, where the logic stays the same but 
-            I'll be moving real equipment.
+              I studied Computer Science during undergrad and spent most of it well above the
+              hardware. Embedded pulled me down the stack because the problems there settle: either
+              the pin goes high or it doesn&apos;t, and a scope will tell you which. Most of my work
+              now is drivers written against reference manuals, protocol traffic traced on a logic
+              analyzer, and state machines that have to hold up unattended. Data centers are where
+              I&apos;m headed next: the same habit of reading the spec, measuring, and isolating the
+              fault, applied to servers, power, and cooling.
             </p>
 
             {/* Placed here rather than nav-only: this is where someone who has

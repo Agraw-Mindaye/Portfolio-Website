@@ -1,7 +1,20 @@
 import Link from 'next/link'
 import Image from 'next/image'
 
-import { PROJECTS, type Project } from '@/data/projects'
+import { PROJECTS, SHOW_PROJECT_PLACEHOLDER, type Project } from '@/data/projects'
+
+// ─── Image fallback ──────────────────────────────────────────────────────────
+
+/** Shown in place of a photo for projects that don't have one yet. */
+function NoImagePanel({ label }: { label: string }) {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center">
+      <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-white/35">
+        {label}
+      </span>
+    </div>
+  )
+}
 
 // ─── Featured Project ────────────────────────────────────────────────────────
 
@@ -17,13 +30,17 @@ function FeaturedProject({ project }: { project: Project }) {
             a tall crop of a landscape hardware photo cuts most of the board out
             of frame. `self-center` keeps it centred when the text runs longer. */}
         <div className="relative aspect-[4/3] min-h-[260px] self-center overflow-hidden border-b border-white/15 bg-white/[0.03] md:order-last md:min-h-0 md:border-b-0 md:border-l md:border-white/15">
-          <Image
-            src={project.imageSrc}
-            alt={project.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 45vw"
-            className="object-cover opacity-75 transition-opacity duration-300 group-hover:opacity-90"
-          />
+          {project.imageSrc ? (
+            <Image
+              src={project.imageSrc}
+              alt={project.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 45vw"
+              className="object-cover opacity-75 transition-opacity duration-300 group-hover:opacity-90"
+            />
+          ) : (
+            <NoImagePanel label="Photo coming soon" />
+          )}
         </div>
 
         {/* Text column — second in DOM, ordered first on desktop */}
@@ -96,13 +113,17 @@ function ProjectCard({ project }: { project: Project }) {
     >
       {/* Thumbnail */}
       <div className="relative aspect-video overflow-hidden bg-white/[0.03]">
-        <Image
-          src={project.imageSrc}
-          alt={project.title}
-          fill
-          sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover opacity-70 transition-opacity duration-300 group-hover:opacity-90"
-        />
+        {project.imageSrc ? (
+          <Image
+            src={project.imageSrc}
+            alt={project.title}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-cover opacity-70 transition-opacity duration-300 group-hover:opacity-90"
+          />
+        ) : (
+          <NoImagePanel label="Photo coming soon" />
+        )}
       </div>
 
       {/* Card body */}
@@ -132,6 +153,30 @@ function ProjectCard({ project }: { project: Project }) {
   )
 }
 
+// ─── Placeholder Card ────────────────────────────────────────────────────────
+
+/** Holds a grid slot for the next project. Not a link: there's no page yet. */
+function PlaceholderCard() {
+  return (
+    <div className="flex flex-col border border-dashed border-white/15">
+      <div className="relative aspect-video bg-white/[0.02]">
+        <NoImagePanel label="In progress" />
+      </div>
+      <div className="px-6 py-6 md:px-7 md:py-7">
+        <p className="font-mono text-[0.67rem] uppercase tracking-[0.18em] text-white/40">
+          Coming soon
+        </p>
+        <h3 className="mt-2.5 text-base font-semibold leading-snug text-white/60 md:text-lg">
+          Next project
+        </h3>
+        <p className="mt-3 text-sm leading-6 text-white/40">
+          The next build is being scoped. A full case study will land here once it ships.
+        </p>
+      </div>
+    </div>
+  )
+}
+
 // ─── Work Section ────────────────────────────────────────────────────────────
 
 export default function Work() {
@@ -148,8 +193,9 @@ export default function Work() {
           </h2>
           <div className="mt-6 border-l border-white/15 pl-5">
             <p className="max-w-2xl text-sm leading-7 text-white/55 md:text-base">
-              Bare-metal firmware on real hardware — what I built, how it was verified, and where
-              it broke along the way. Each project has a full case study.
+              Firmware on real hardware, plus a home lab I&apos;m building toward data center work —
+              what I built, how it was verified, and where it broke along the way. Each project has
+              a full case study.
             </p>
           </div>
         </div>
@@ -158,7 +204,7 @@ export default function Work() {
         {featured && <FeaturedProject project={featured} />}
 
         {/* Cards grid */}
-        {rest.length > 0 && (
+        {(rest.length > 0 || SHOW_PROJECT_PLACEHOLDER) && (
           <div className="mt-16 md:mt-20">
             <p className="mb-8 font-mono text-[0.70rem] uppercase tracking-[0.22em] text-white/55">
               All Projects
@@ -167,6 +213,7 @@ export default function Work() {
               {rest.map((project) => (
                 <ProjectCard key={project.slug} project={project} />
               ))}
+              {SHOW_PROJECT_PLACEHOLDER && <PlaceholderCard />}
             </div>
           </div>
         )}

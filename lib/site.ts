@@ -18,7 +18,7 @@ export const RESUME_URL = '/resume'
 export const SITE_URL = 'https://agrawmin.com'
 
 export const SITE_NAME = 'Agraw Mindaye'
-export const SITE_ROLE = 'Firmware & Controls Engineer'
+export const SITE_ROLE = 'Firmware Engineer · Data Center Infrastructure'
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/agraw-min/'
 export const GITHUB_URL = 'https://github.com/Agraw-Mindaye'

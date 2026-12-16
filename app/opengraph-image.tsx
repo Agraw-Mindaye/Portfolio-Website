@@ -62,10 +62,10 @@ export default function OpengraphImage() {
             paddingTop: 28,
           }}
         >
-          Bare-metal ARM Cortex-M · Sensor drivers · Controls &amp; automation
+          Bare-metal firmware · Hardware troubleshooting · Linux · Data centers
         </div>
       </div>
     ),
-    size,
+    size
   )
 }
