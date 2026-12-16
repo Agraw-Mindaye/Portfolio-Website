@@ -19,10 +19,10 @@ type FailureKind = 'retry' | 'blocked' | 'rejected' | 'rate-limited'
  * than inviting them to hammer a button that will never succeed.
  */
 const FAILURE_MESSAGE: Record<FailureKind, string> = {
-  retry: 'Something went wrong sending that. Please try again.',
-  blocked: "The form isn't able to send right now — please email me directly:",
-  rejected: "The message couldn't be delivered. Emailing me directly should work:",
-  'rate-limited': 'That’s a few messages in quick succession — give it a minute, then try again.',
+  retry: 'Your message could not be sent. Please try again.',
+  blocked: 'The form is currently unavailable. Please email me directly:',
+  rejected: 'Your message could not be delivered. Please email me directly:',
+  'rate-limited': 'Too many messages were sent in a short time. Please wait a minute and try again.',
 }
 
 /** Only these leave the button usable; the others can't succeed on retry. */
@@ -117,7 +117,7 @@ export default function Contact() {
             {/* The site's single availability statement. About and the panel
                 below deliberately don't repeat it. */}
             <p className="max-w-2xl text-sm leading-7 text-white/55 md:text-base">
-              Open to data center technician roles.
+              Currently seeking data center technician roles.
             </p>
           </div>
         </div>
@@ -132,14 +132,14 @@ export default function Contact() {
               </p>
 
               <h3 className="mt-4 text-2xl font-semibold leading-tight text-white md:text-3xl">
-                Ask me something specific
+                Opportunities and inquiries
               </h3>
 
               <div className="mt-6 border-l border-white/15 pl-5">
                 <p className="text-sm leading-7 text-white/60 md:text-base">
-                  A role you&apos;re hiring for, a design decision in one of these projects, or a
-                  problem you&apos;re stuck on at the driver level — all fair game. I answer my own
-                  email.
+                  I welcome inquiries about data center technician opportunities, questions about the
+                  projects on this site, and technical discussion. Send a message through the form or
+                  connect with me on LinkedIn.
                 </p>
               </div>
 
@@ -203,7 +203,7 @@ export default function Contact() {
                     Message sent
                   </p>
                   <p className="mt-4 text-sm leading-7 text-white/60 md:text-base">
-                    Thanks for reaching out. I&apos;ll get back to you as soon as I can.
+                    Thank you for your message. I will respond as soon as possible.
                   </p>
                 </div>
               ) : (
@@ -270,7 +270,7 @@ export default function Contact() {
                       id="contact-message"
                       name="message"
                       rows={5}
-                      placeholder="What's on your mind?"
+                      placeholder="Your message"
                       value={fields.message}
                       onChange={(e) => handleChange('message', e.target.value)}
                       className={inputClass(!!errors.message)}
