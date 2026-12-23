@@ -1,6 +1,6 @@
 # Portfolio Website
 
-My personal portfolio site: firmware engineering case studies, a hardware and Linux home lab, and my move into data center technician work.
+My personal portfolio site: embedded firmware case studies and a bare-metal Proxmox and Linux home lab, covering both firmware and data center technician work.
 
 ## Live Site:
 

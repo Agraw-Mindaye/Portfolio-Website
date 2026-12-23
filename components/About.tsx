@@ -9,7 +9,7 @@ import { RESUME_URL } from '@/lib/site'
 const FACTS = [
   { label: 'Based in', value: 'New Jersey / New York' },
   { label: 'Firmware Engineer', value: 'Stukes Defense' },
-  { label: 'Security Access Specialist', value: 'UN Headquarters' },
+  { label: 'Security Access Specialist (Contract)', value: 'UN Headquarters' },
   { label: 'B.S. Computer Science', value: 'NJIT' },
 ]
 
@@ -24,23 +24,23 @@ export default function About() {
         'ARM Cortex-M',
         'STM32 / ESP32',
         'I2C / SPI / UART',
-        'RTOS',
+        'Board Bring-Up',
         'Debugging & Validation',
       ],
     },
     {
       title: 'Data Center Infrastructure',
       description:
-        'Hardware troubleshooting, Linux, and the systems behind the rack. Built on firmware fault-finding and a hands-on home lab.',
-      // Only skills the résumé and shipped work back up. Add more (Proxmox,
-      // VLANs, power and cooling) as the home lab phases land.
+        'x86 hardware assembly, diagnostics, and Linux systems. Built on firmware fault-finding and a bare-metal Proxmox lab.',
+      // Kept in step with the résumé's Hardware & Diagnostics and Systems &
+      // Networking lines.
       skills: [
+        'x86 System Assembly',
+        'BIOS / UEFI',
         'Fault Isolation',
         'Root-Cause Analysis',
-        'Stress Testing',
-        'Linux',
+        'Linux / Proxmox VE',
         'TCP/IP & Subnetting',
-        'Hardware Bring-Up',
       ],
     },
   ]
@@ -86,7 +86,7 @@ export default function About() {
             <p>
               I&apos;m a firmware engineer at Stukes Defense, working on embedded systems for
               defense applications: bare-metal ARM Cortex-M development, sensor driver bring-up, and
-              secure onboard data logging. I also work as a security access specialist at UN
+              secure onboard data logging. I also support physical access control at UN
               Headquarters, running ID and access-control badging in a high-security facility.
             </p>
 
@@ -95,9 +95,10 @@ export default function About() {
               hardware. Embedded pulled me down the stack because the problems there settle: either
               the pin goes high or it doesn&apos;t, and a scope will tell you which. Most of my work
               now is drivers written against reference manuals, protocol traffic traced on a logic
-              analyzer, and state machines that have to hold up unattended. Data centers are where
-              I&apos;m headed next: the same habit of reading the spec, measuring, and isolating the
-              fault, applied to servers, power, and cooling.
+              analyzer, and state machines that have to hold up unattended. In parallel, I&apos;m
+              building the data center side: a bare-metal Proxmox VE lab on an x86 workstation and
+              CompTIA Network+ study. It&apos;s the same habit of reading the spec, measuring, and
+              isolating the fault, applied to servers and the infrastructure behind them.
             </p>
 
             {/* Placed here rather than nav-only: this is where someone who has

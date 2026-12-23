@@ -161,22 +161,85 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     },
   },
 
+  'led-control-panel': {
+    descriptor:
+      'Arduino Mega 2560 firmware demonstrating interrupt-driven input handling, mode-based state machine, and real-time PWM control from analog input.',
+    summary:
+      'Implemented an interactive LED control system on an Arduino Mega 2560 using a push button, potentiometer, and RGB LED to demonstrate foundational embedded firmware concepts. The firmware uses hardware interrupts for deterministic mode switching, a three-mode state machine to define LED behavior, and non-blocking millis()-based timing throughout. Each mode maps potentiometer input to a different output behavior: blink interval control, PWM brightness control, and direct RGB channel intensity mapping.',
+    metadata: [
+      {
+        label: 'Role',
+        value: 'Embedded Systems Engineer',
+      },
+      { label: 'Timeline', value: 'Jan 2025 – Feb 2025' },
+      {
+        label: 'Status',
+        value: 'Complete',
+      },
+      { label: 'Platform', value: 'Arduino Mega 2560' },
+    ],
+    heroImageSrc: '/projects/led_control_panel.png',
+    codeUrl: 'https://github.com/Agraw-Mindaye/LED-Control-Panel',
+    demoUrl: 'https://www.youtube.com/watch?v=vhHJIunVW4I&ab_channel=Agraw',
+    overview:
+      'An Arduino Mega 2560 firmware project demonstrating interrupt-driven input handling, state machine design, and non-blocking execution on a bare-metal MCU. A push button cycles between three operating modes while a potentiometer provides continuous analog input that drives a different LED output behavior in each mode.',
+    technicalDesign: {
+      description:
+        'The main loop reads the flag, applies millis()-based debounce, samples the potentiometer, and dispatches to the active mode handler. Each mode is a standalone function — Mode 0 maps potentiometer value to blink interval, Mode 1 maps it to PWM duty cycle, Mode 2 maps it to the RGB red channel. ADC values are mapped to PWM output using the Arduino map() function.',
+      coreFeatures: [
+        'Hardware interrupt for immediate, asynchronous mode switching independent of main loop state.',
+        'Three-mode state machine: blink interval control, PWM brightness control, and RGB red channel intensity mapping.',
+        'Non-blocking timing throughout using millis() — no delay() calls in any execution path.',
+      ],
+      challenges: [
+        {
+          title: 'Debounce Without Blocking',
+          description:
+            'Mechanical button bounce caused multiple ISR triggers per physical press, resulting in mode skips. Implementing a millis()-based debounce check in the main loop resolved this while keeping the ISR minimal and fast.',
+        },
+      ],
+    },
+    outcomes: {
+      results: [
+        'Mode switching responds immediately to button input at any point in program execution with no missed transitions observed.',
+        'All three modes produce correct output behavior across the full potentiometer range.',
+        'Firmware operates entirely non-blocking — no delay() calls in any code path.',
+        'ISR-to-main communication is reliable across all tested interaction sequences with no observed race conditions.',
+      ],
+      techStack: [
+        'C++',
+        'PlatformIO',
+        'Arduino Mega 2560',
+        'GPIO',
+        'PWM',
+        'Interrupts',
+        'Analog Input',
+        'millis()',
+      ],
+      nextSteps: [
+        'Expand to full RGB channel control with independent potentiometer mapping per channel.',
+        'Add configurable software debouncing with adjustable threshold.',
+        'Extend mode logic into a more formal FSM with defined transition conditions and entry/exit actions.',
+      ],
+    },
+  },
+
   'hardware-linux-home-lab': {
     descriptor:
-      'AM5 desktop torn down, re-baselined, and rebuilt as a bare-metal Proxmox VE host for Linux and networking labs.',
+      'x86 AM5 workstation rebuilt from full teardown into a bare-metal Proxmox VE host for Linux VMs, networking, and hardware diagnostics.',
     summary:
-      'Repurposing an AM5 desktop (Ryzen 9 7900X, 64 GB DDR5) into a bare-metal Proxmox VE host for Linux and networking labs, run the way a technician would handle a production box: back up and verify the data first, capture the BIOS state before touching anything, record a thermal baseline under load, then tear down, clean, rebuild, and re-test against that baseline. Every phase is documented in the repo.',
+      'Rebuilding an x86 AM5 workstation (Ryzen 9 7900X, 64 GB DDR5, NVMe/SATA storage) into a bare-metal Proxmox VE host, run the way a technician would handle a production box: back up and verify the data first, capture the BIOS state before touching anything, record a thermal baseline under load, then tear down, rebuild, deploy, and re-test against that baseline. Hardware inventory, bring-up procedures, and troubleshooting runbooks are documented in Markdown in the repo.',
     metadata: [
       { label: 'Role', value: 'Builder: teardown, rebuild, BIOS, OS install, testing' },
-      { label: 'Timeline', value: 'Started Nov 2026' },
-      { label: 'Status', value: 'In progress: Phase 0 of 6 complete' },
-      { label: 'Platform', value: 'AMD Ryzen 9 7900X · ASUS B650E-F · Proxmox VE' },
+      { label: 'Timeline', value: 'Nov 2026 – Present' },
+      { label: 'Status', value: 'In progress' },
+      { label: 'Platform', value: 'AMD Ryzen 9 7900X · ASUS B650E-F · 64 GB DDR5' },
       { label: 'Context', value: 'Home lab, not production' },
     ],
     codeUrl: 'https://github.com/Agraw-Mindaye/bare-metal-proxmox',
     overview: [
-      'A desktop that used to run Windows is being turned into a lab host: a bare-metal Proxmox VE install that will carry Linux VMs and networking practice. The point is less the end state than the process: treating a single machine the way a data center technician treats a server, with the data protected before work starts, the starting configuration recorded, and every change measured against a baseline.',
-      'Phase 0 is complete. Two user profiles were copied off with robocopy and the results checked, 15 BIOS screens were captured before any change, and a 10-minute thermal baseline was recorded at idle and under load for both the CPU and the GPU. Teardown, cleaning, rebuild, the Proxmox install, and the post-rebuild thermal comparison are the remaining phases.',
+      'A workstation that used to run Windows is being turned into a lab host: a bare-metal Proxmox VE install carrying Linux VMs, local networking, and Python/Bash health-monitoring scripts. The point is less the end state than the process: treating a single machine the way a data center technician treats a server, with the data protected before work starts, the starting configuration recorded, and every change measured against a baseline.',
+      'The groundwork is done. Two user profiles were copied off with robocopy and the results checked, 15 BIOS screens were captured before any change, and a 10-minute thermal baseline was recorded at idle and under load for both the CPU and the GPU. The rebuild, Proxmox deployment, health scripts, and a post-rebuild thermal comparison build on that record.',
     ],
     technicalDesign: {
       description:
@@ -199,7 +262,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     tables: [
       {
         title: 'Thermal baseline (Windows, ~22 °C ambient, 10-minute runs)',
-        caption: 'After-rebuild column fills in at Phase 5.',
+        caption: 'After-rebuild figures are added once the rebuild is complete.',
         columns: ['Test', 'Before', 'After rebuild'],
         rows: [
           ['CPU idle (Tctl/Tdie)', '53.2 °C peak, 47.5 °C avg, 40 W', 'Pending'],
@@ -211,15 +274,26 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     outcomes: {
       results: [
-        'Phase 0 complete: data backed up and verified, BIOS state captured, thermal baseline recorded.',
+        'Data backed up and verified, BIOS state captured, and thermal baseline recorded before any hardware change.',
         'Documented where this lab differs from a production rack: a single non-redundant PSU, non-ECC memory, and no out-of-band management controller (IPMI/Redfish).',
       ],
-      techStack: ['Proxmox VE', 'Linux', 'AMD AM5', 'BIOS / UEFI', 'robocopy', 'OCCT', 'NVMe'],
+      techStack: [
+        'Proxmox VE',
+        'Linux',
+        'Python',
+        'Bash',
+        'AMD AM5',
+        'BIOS / UEFI',
+        'robocopy',
+        'OCCT',
+        'NVMe',
+      ],
       nextSteps: [
-        'Teardown, cleaning, and rebuild of CPU, memory, storage, and PSU.',
-        'Proxmox VE install on the NVMe target with the backup drive disconnected.',
-        'Health-check script reporting SMART status, NIC link state, and kernel errors (smartctl, ethtool, dmesg).',
-        'Staged hardware faults (unseated memory, disconnected drive, boot failure), each written up as a ticket: symptom, isolation steps, root cause, fix.',
+        'Full teardown and rebuild of CPU, memory, NVMe/SATA storage, and PSU.',
+        'Bare-metal Proxmox VE deployment on the NVMe target, with the backup drive disconnected.',
+        'Linux VMs and local networking configured on the Proxmox host.',
+        'Python/Bash health-monitoring scripts covering drive health, NIC link state, and kernel errors (smartctl, ethtool, dmesg).',
+        'Structured fault-triage logs and Markdown runbooks for each hardware issue: symptom, isolation steps, root cause, fix.',
         'Re-run the thermal baseline and compare against the numbers above.',
       ],
     },

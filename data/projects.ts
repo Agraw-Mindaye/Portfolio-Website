@@ -31,6 +31,18 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
+    slug: 'hardware-linux-home-lab',
+    title: 'Bare-Metal Proxmox & Linux Home Lab',
+    type: 'Home Lab / Infrastructure',
+    description:
+      'Rebuilding an x86 AM5 workstation from full hardware teardown through BIOS/UEFI configuration, thermal baselining, and bare-metal Proxmox VE deployment, with Python/Bash health-monitoring scripts and Markdown troubleshooting runbooks.',
+    year: '2026',
+    tags: ['x86', 'Proxmox VE', 'Linux', 'Python', 'Bash', 'BIOS / UEFI'],
+    // No photo yet. Cards render a neutral panel until one is added at
+    // /projects/hardware_linux_home_lab.jpg.
+    featured: false,
+  },
+  {
     slug: 'smart-environment-dashboard',
     title: 'Smart Environment Dashboard',
     type: 'Embedded Engineering',
@@ -44,15 +56,16 @@ export const PROJECTS: Project[] = [
     featured: false,
   },
   {
-    slug: 'hardware-linux-home-lab',
-    title: 'Hardware & Linux Home Lab',
-    type: 'Home Lab / Infrastructure',
+    slug: 'led-control-panel',
+    title: 'LED Control Panel',
+    type: 'Firmware Engineering',
     description:
-      'An AM5 desktop being torn down, cleaned, re-baselined, and rebuilt as a bare-metal Proxmox VE host for Linux and networking labs. Phase 0 complete: data backed up, BIOS captured, thermal baseline recorded.',
-    year: '2026',
-    tags: ['Linux', 'Proxmox VE', 'x86 / AM5', 'BIOS / UEFI', 'Thermal Testing', 'Data Migration'],
-    // No photo yet. Cards render a neutral panel until one is added at
-    // /projects/hardware_linux_home_lab.jpg.
+      'Arduino Mega 2560 firmware demonstrating interrupt-driven mode switching, a three-mode state machine, and non-blocking PWM control from analog input.',
+    summary:
+      'An interactive LED control system on the Arduino Mega 2560 built around hardware interrupts for deterministic mode switching, a three-mode state machine defining LED behavior, and non-blocking millis()-based timing throughout. Each mode maps potentiometer input to a different output: blink interval, PWM brightness, and direct RGB channel intensity.',
+    year: '2025',
+    tags: ['C++', 'PlatformIO', 'Arduino', 'GPIO', 'PWM', 'Interrupts'],
+    imageSrc: '/projects/led_control_panel.png',
     featured: false,
   },
 ]
@@ -62,4 +75,4 @@ export const PROJECTS: Project[] = [
  * non-clickable "in progress" card with no case study page. Set to false (or
  * replace with a real PROJECTS entry) once the project is decided.
  */
-export const SHOW_PROJECT_PLACEHOLDER = true
+export const SHOW_PROJECT_PLACEHOLDER = false

@@ -130,9 +130,10 @@ export default function Contact() {
 
               <div className="mt-6 border-l border-white/15 pl-5">
                 <p className="text-sm leading-7 text-white/60 md:text-base">
-                  I welcome inquiries about data center technician opportunities, questions about the
-                  projects on this site, and technical discussion. Send a message through the form or
-                  connect with me on LinkedIn.
+                  I welcome inquiries about data center technician and infrastructure roles, embedded
+                  firmware and hardware validation work, and the projects on this site. Available for
+                  24/7 shifts, on-call, and travel. Send a message through the form or connect with me
+                  on LinkedIn.
                 </p>
               </div>
 

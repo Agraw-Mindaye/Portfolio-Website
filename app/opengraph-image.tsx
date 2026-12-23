@@ -62,7 +62,7 @@ export default function OpengraphImage() {
             paddingTop: 28,
           }}
         >
-          Bare-metal firmware · Hardware troubleshooting · Linux · Data centers
+          Bare-metal firmware · x86 hardware diagnostics · Linux
         </div>
       </div>
     ),

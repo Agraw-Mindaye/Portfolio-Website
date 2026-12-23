@@ -14,7 +14,7 @@ export default function Hero() {
 
         {/* Role */}
         <p className="mt-16 font-mono text-xs uppercase tracking-[0.35em] text-white/70 sm:text-sm md:text-base">
-          Firmware Engineer · Data Center Infrastructure
+          Embedded Firmware &amp; Hardware Systems
         </p>
       </div>
 
